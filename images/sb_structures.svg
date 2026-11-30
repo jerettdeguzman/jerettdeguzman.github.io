@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif">
+  <rect width="800" height="600" fill="#FFFFFF"/>
+
+  <!-- ===== v1: array-backed max-heap ===== -->
+  <text x="30" y="56" font-size="34" font-weight="700" fill="#1F4A7A">v1 · Max-heap</text>
+
+  <g font-family="IBM Plex Mono, Courier New, monospace" font-size="26" text-anchor="middle">
+    <rect x="30"  y="80" width="148" height="92" fill="#E8EEF5" stroke="#1F4A7A" stroke-width="3"/>
+    <rect x="178" y="80" width="148" height="92" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/>
+    <rect x="326" y="80" width="148" height="92" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/>
+    <rect x="474" y="80" width="148" height="92" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/>
+    <rect x="622" y="80" width="148" height="92" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/>
+    <text x="104" y="118" fill="#16181D">#5</text><text x="104" y="152" fill="#1F4A7A">+2</text>
+    <text x="252" y="118" fill="#16181D">#1</text><text x="252" y="152" fill="#4A4F59">0</text>
+    <text x="400" y="118" fill="#16181D">#3</text><text x="400" y="152" fill="#4A4F59">0</text>
+    <text x="548" y="118" fill="#16181D">#4</text><text x="548" y="152" fill="#4A4F59">0</text>
+    <text x="696" y="118" fill="#16181D">#2</text><text x="696" y="152" fill="#4A4F59">0</text>
+  </g>
+
+  <g font-size="28" fill="#16181D">
+    <text x="30" y="218">Top post: <tspan font-weight="700">O(1)</tspan></text>
+    <text x="420" y="218">Find by ID: <tspan font-weight="700" fill="#9A3324">O(n)</tspan></text>
+  </g>
+
+  <line x1="30" y1="254" x2="770" y2="254" stroke="#C9CDD4" stroke-width="3"/>
+
+  <!-- ===== v2: hash map + ordered map ===== -->
+  <text x="30" y="306" font-size="34" font-weight="700" fill="#1F4A7A">v2 · Hash map + ordered map</text>
+
+  <g font-size="24" fill="#4A4F59">
+    <text x="30" y="350">ID → post</text>
+    <text x="420" y="350">score → IDs</text>
+  </g>
+  <g font-family="IBM Plex Mono, Courier New, monospace" font-size="26" fill="#16181D">
+    <rect x="30" y="364" width="350" height="150" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/>
+    <text x="52" y="408">#1 → "A", 0</text>
+    <text x="52" y="448">#3 → "C", 0</text>
+    <text x="52" y="488">#5 → "E", +2</text>
+
+    <rect x="420" y="364" width="350" height="150" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/>
+    <rect x="422" y="378" width="346" height="44" fill="#E8EEF5"/>
+    <text x="442" y="410">+2 → {5}</text>
+    <text x="442" y="468">0 → {1,2,3,4}</text>
+  </g>
+
+  <g font-size="28" fill="#16181D">
+    <text x="30" y="568">Find by ID: <tspan font-weight="700" fill="#2E6B3A">O(1)</tspan> avg</text>
+    <text x="420" y="568">Top post: <tspan font-weight="700">O(1)</tspan> avg</text>
+  </g>
+</svg>

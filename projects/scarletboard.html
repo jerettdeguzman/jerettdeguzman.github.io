@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScarletBoard: Ranked Discussion Boards in C++ — Jerett De Guzman</title>
+  <meta name="description" content="A ranked discussion board built twice in C++: first on max-heaps, then on a hash map plus an ordered map, cutting vote lookup from O(n) to O(1) on average.">
+  <!-- Link preview (what LinkedIn, email, and Slack show when this URL is pasted) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ScarletBoard: Ranked Discussion Boards in C++ — Jerett De Guzman">
+  <meta property="og:description" content="A ranked discussion board built twice in C++: first on max-heaps, then on a hash map plus an ordered map, cutting vote lookup from O(n) to O(1) on average.">
+  <meta property="og:url" content="https://jerettdeguzman.github.io/projects/scarletboard.html">
+  <meta property="og:image" content="https://jerettdeguzman.github.io/images/sb_terminal.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231F4A7A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Helvetica,Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EJD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== Site header: same on every page (paths start with ../ because this file is in projects/) ===== -->
+  <header class="site-header">
+    <a class="site-name" href="../index.html">Jerett De Guzman</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../experience.html">Experience</a>
+      <a href="../resume.pdf">Resume</a>
+      <a href="mailto:jerettdg@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/jerett-de-guzman">LinkedIn</a>
+      <a href="https://github.com/jerettdeguzman">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 1. Kicker strip ===== -->
+    <div class="kicker">
+      <span class="kicker-left">Project · Data Structures &amp; Algorithms</span>
+      <span class="kicker-right">Fall 2026 · Programming Methodology II</span>
+    </div>
+
+    <!-- ===== 2. Title + challenge ===== -->
+    <h1>ScarletBoard: Ranked Discussion Boards in C++</h1>
+    <p class="challenge">Run four discussion boards where people post, like, and dislike. Always know each board's top post, and merge all four into a front page, while votes keep changing the ranking.</p>
+    <p class="tools"><span class="tools-label">Tools</span>C++14 · max-heap · hash map (unordered_map) · ordered map &amp; set · g++</p>
+
+    <!-- ===== 3. Four metric boxes ===== -->
+    <ul class="metrics">
+      <li><span class="metric-value">O(n) → O(1)</span><span class="metric-label">vote lookup, v1 → v2 (average)</span></li>
+      <li><span class="metric-value">O(log n)</span><span class="metric-label">remove top post, both versions</span></li>
+      <li><span class="metric-value">17 / 17</span><span class="metric-label">provided test logs match expected output</span></li>
+      <li><span class="metric-value">0</span><span class="metric-label">differences, v1 vs v2, on my edge-case log</span></li>
+    </ul>
+
+    <!-- ===== 4. Two captioned images. Add class="fit" to a frame for diagrams so nothing is cropped. ===== -->
+    <div class="figures">
+      <figure>
+        <div class="frame fit">
+          <img src="../images/sb_structures.svg" width="800" height="600"
+               alt="Diagram of the two designs. Top: version 1 stores a board as an array-backed max-heap of five posts, with post 5 (score +2) in the first slot. Reading the top post is O(1), but finding a post by ID is O(n). Bottom: version 2 stores a hash map from post ID to post beside an ordered map from score to a set of IDs, where +2 maps to post 5 and 0 maps to posts 1 through 4. Finding by ID and reading the top post are both O(1) on average.">
+        </div>
+        <figcaption>The two designs side by side, with the cost of each operation.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame fit">
+          <img src="../images/sb_terminal.png" width="524" height="373"
+               alt="Terminal output from version 2: the leaderboard lists four Clubs posts in score order from 3 down to 0. Each post is then removed from the top in that order until the program reports there are no posts left on Clubs.">
+        </div>
+        <figcaption>v2 running a test log: the Clubs board in score order, then emptied from the top.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ===== 5. Body: What I did (left) / My role, Result, Takeaway (right) ===== -->
+    <div class="body">
+      <section>
+        <h2 class="label">What I did</h2>
+        <ul>
+          <li><strong>v1, max-heap.</strong> Wrote the heap's sift-up and sift-down, removing the top post, and updating a post's score. A like sifts the post up and a dislike sifts it down, so one vote only touches one path of the tree.</li>
+          <li>The heap orders posts by score, not by ID, so finding the post being voted on is a linear scan. That O(n) step makes every vote O(n), even though the repair is only O(log&nbsp;n).</li>
+          <li><strong>v2, hash map + ordered map.</strong> Implemented posting, voting, peeking, removing, and the front page on two structures per board: a hash map from ID to post, and an ordered map from score to a set of IDs, so the top post is the highest score's smallest ID.</li>
+          <li>Kept the two structures in sync on every change. When a vote or removal empties a score bucket, I delete that bucket, so the top post is always found at the first entry and never lands on an empty set.</li>
+          <li>The hash map's O(1) is an average, not a guarantee. If every ID hashed to the same bucket, lookup would fall back to O(n).</li>
+          <li><strong>Front page, both versions.</strong> Each round compares the four boards' top posts, takes the best, and removes it. An index that starts at −1 skips empty boards. Total cost: O(m&nbsp;log&nbsp;n), where m is k capped at the number of posts.</li>
+        </ul>
+      </section>
+      <div>
+        <section>
+          <h2 class="label">My role</h2>
+          <p>Individual assignments. The course supplied the post class, the command-line driver, and the data-structure layout for each version. I wrote the operations listed here. No source code is posted, per course policy.</p>
+        </section>
+        <section>
+          <h2 class="label">Debugging</h2>
+          <p>In v1, diffing my output against log09 showed "Front page (up to -1 posts)" where the expected output said "Invalid front page count.", so I made the front page reject a negative k. In v2, the autograder failed tests 5–8 over a single missing period in an error message. Both bugs came down to matching the spec exactly, not to the data structures.</p>
+        </section>
+        <section>
+          <h2 class="label">Result</h2>
+          <p>Both versions reproduce the expected output on every provided test log: 9 for v1 and 8 for v2. I also wrote my own edge-case log covering score ties, a post sifting from the bottom of the heap to the top and back, voting on a removed post, cross-board ties on the front page, and draining a board. Both versions gave the same answers on it. Only the internal listing order differs, heap order versus sorted order.</p>
+        </section>
+        <section>
+          <h2 class="label">Takeaway</h2>
+          <p>Pick the structure for the operation you do most. A heap is perfect for "what's on top?", but voting needs lookup by ID, and that's what a hash map is for. v2 pays for it with more memory and two structures to keep in sync. v2 took about half the time of v1, because the design carried over and only the containers changed.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jerett De Guzman · Engineering Portfolio</span>
+    <a href="../index.html#projects">← All projects</a>
+  </footer>
+
+</div>
+</body>
+</html>
