@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECE Course Planner: Prerequisite Scheduling in C++ — Jerett De Guzman</title>
+  <meta name="description" content="A C++ planner that treats ECE courses as a graph: it checks a course order, generates a valid one, and finds the fewest semesters that satisfy every prerequisite.">
+  <!-- Link preview (what LinkedIn, email, and Slack show when this URL is pasted) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ECE Course Planner: Prerequisite Scheduling in C++ — Jerett De Guzman">
+  <meta property="og:description" content="A C++ planner that treats ECE courses as a graph: it checks a course order, generates a valid one, and finds the fewest semesters that satisfy every prerequisite.">
+  <meta property="og:url" content="https://jerettdeguzman.github.io/projects/course-planner.html">
+  <meta property="og:image" content="https://jerettdeguzman.github.io/images/cp_output.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231F4A7A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Helvetica,Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EJD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== Site header: same on every page (paths start with ../ because this file is in projects/) ===== -->
+  <header class="site-header">
+    <a class="site-name" href="../index.html">Jerett De Guzman</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../experience.html">Experience</a>
+      <a href="../resume.pdf">Resume</a>
+      <a href="mailto:jerettdg@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/jerett-de-guzman">LinkedIn</a>
+      <a href="https://github.com/jerettdeguzman">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 1. Kicker strip ===== -->
+    <div class="kicker">
+      <span class="kicker-left">Project · Data Structures &amp; Algorithms</span>
+      <span class="kicker-right">Fall 2026 · Programming Methodology II</span>
+    </div>
+
+    <!-- ===== 2. Title + challenge ===== -->
+    <h1>ECE Course Planner: Prerequisite Scheduling in C++</h1>
+    <p class="challenge">Given a set of ECE courses and their prerequisites: check whether a proposed order works, generate a valid order, and find the fewest semesters needed to finish them all.</p>
+    <p class="tools"><span class="tools-label">Tools</span>C++14 · directed graph · topological sort · depth-first search · hash set · g++</p>
+
+    <!-- ===== 3. Four metric boxes ===== -->
+    <ul class="metrics">
+      <li><span class="metric-value">5</span><span class="metric-label">semesters, the minimum for the 14-course test</span></li>
+      <li><span class="metric-value">14 / 13</span><span class="metric-label">courses / prerequisite links in that test</span></li>
+      <li><span class="metric-value">6 / 6</span><span class="metric-label">provided test logs match expected output</span></li>
+      <li><span class="metric-value">O((V+E) log&nbsp;V)</span><span class="metric-label">to build either plan (V courses, E links)</span></li>
+    </ul>
+
+    <!-- ===== 4. Two captioned images. Add class="fit" to a frame for diagrams so nothing is cropped. ===== -->
+    <div class="figures">
+      <figure>
+        <div class="frame fit">
+          <img src="../images/cp_graph.svg" width="800" height="600"
+               alt="Prerequisite graph of 14 ECE courses in five semester columns, with an arrow from each prerequisite to the course that needs it. Semester 1: 221, 231, 252, 312. Semester 2: 222, 331, 351. Semester 3: 345, 434, 437, 452. Semester 4: 346, 448. Semester 5: 472. The chain 221, 222, 345, 346, 472 is highlighted as the longest, so five semesters is the minimum.">
+        </div>
+        <figcaption>The 14-course test as a graph, with each course in its earliest possible semester.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame fit">
+          <img src="../images/cp_output.png" width="800" height="600"
+               alt="Program output titled Minimum Semesters Plan, listing the 14 courses by number and name under Semester 1 through Semester 5, ending with 472 Robotics and Computer Vision.">
+        </div>
+        <figcaption>The planner's output for the same test: the minimum-semester plan.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ===== 5. Body: What I did (left) / What was provided, What I wrote, Hardest part, Result, Takeaway (right) ===== -->
+    <div class="body">
+      <section>
+        <h2 class="label">What I did</h2>
+        <ul>
+          <li><strong>Course graph.</strong> Each course starts with a list of its prerequisites. I built the reverse, a list of the courses each one unlocks, so the planner can move forward through the graph.</li>
+          <li><strong>Plan checker.</strong> Walks a proposed order while keeping a hash set of the courses already taken. If a course comes up before one of its prerequisites, the plan is invalid.</li>
+          <li><strong>One-at-a-time order.</strong> A depth-first search follows everything a course unlocks before adding the course itself. Reversing the finished list puts every prerequisite first. Marking visited courses keeps a course with several prerequisites from being added more than once.</li>
+          <li><strong>Fewest semesters.</strong> Keeps a count of the unmet prerequisites for each course. Courses at 0 make up the first semester. Finishing a semester lowers the counts of the courses it unlocks, and any that reach 0 go in the next one.</li>
+          <li>Every course lands in the earliest semester it can, which is why the plan is as short as possible. In the 14-course test, one chain of five courses has to be taken in sequence, so no plan can beat five semesters.</li>
+        </ul>
+      </section>
+      <div>
+        <section>
+          <h2 class="label">What was provided</h2>
+          <p>The command-line driver and printing, the class definitions and data layout, the functions that add courses and prerequisites, and six test logs. The assignment called for depth-first search and gave hints toward the hash set and a breadth-first approach to semesters.</p>
+        </section>
+        <section>
+          <h2 class="label">What I wrote</h2>
+          <p>The code that builds the graph, checks a plan, generates the order, and plans the semesters. Individual assignment. No source code is posted, per course policy.</p>
+        </section>
+        <section>
+          <h2 class="label">Hardest part</h2>
+          <p>The semester planner took me the longest, because there were several ways to write it. I started out trying to hop through all the courses and check their prerequisites. Counting prerequisites made it easier, since a course can be added once its count hits 0. I also had to keep track of when I was working with a course number and when I had the full course object.</p>
+        </section>
+        <section>
+          <h2 class="label">Result</h2>
+          <p>The output matches the expected output on all six provided test logs. The largest has 14 courses and 13 prerequisite links, planned in five semesters. The planner assumes no limit on courses per semester and that every course is offered every semester.</p>
+        </section>
+        <section>
+          <h2 class="label">Takeaway</h2>
+          <p>Depth-first search can build a topological sort, which is useful whenever the steps in a sequence have to go in a certain order.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jerett De Guzman · Engineering Portfolio</span>
+    <a href="../index.html#projects">← All projects</a>
+  </footer>
+
+</div>
+</body>
+</html>

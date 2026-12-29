@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7A808C"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1F4A7A"/></marker>
+  </defs>
+  <rect width="800" height="600" fill="#FFFFFF"/>
+
+  <!-- semester columns -->
+  <g font-size="26" font-weight="700" fill="#1F4A7A" text-anchor="middle">
+    <text x="80" y="44">Sem 1</text>
+    <text x="240" y="44">Sem 2</text>
+    <text x="400" y="44">Sem 3</text>
+    <text x="560" y="44">Sem 4</text>
+    <text x="720" y="44">Sem 5</text>
+  </g>
+
+  <!-- prerequisite arrows -->
+  <g fill="none" stroke="#7A808C" stroke-width="3" marker-end="url(#g)">
+    <path d="M448 150 L510 270"/>
+    <path d="M128 270 L190 270"/>
+    <path d="M128 385 L190 385"/>
+    <path d="M288 270 L350 270"/>
+    <path d="M288 270 L350 385"/>
+    <path d="M288 385 L350 270"/>
+    <path d="M288 385 L350 385"/>
+    <path d="M288 385 L350 495"/>
+    <path d="M400 124 C400 70 720 70 720 122"/>
+  </g>
+  <g fill="none" stroke="#1F4A7A" stroke-width="5" marker-end="url(#b)">
+    <path d="M128 150 L190 150"/>
+    <path d="M288 150 L350 150"/>
+    <path d="M448 150 L510 150"/>
+    <path d="M608 150 L670 150"/>
+  </g>
+
+  <!-- courses -->
+  <g font-family="IBM Plex Mono, Courier New, monospace" font-size="30" text-anchor="middle" fill="#16181D">
+    <rect x="32" y="124" width="96" height="52" fill="#E8EEF5" stroke="#1F4A7A" stroke-width="3"/><text x="80" y="160">221</text>
+    <rect x="32" y="244" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="80" y="280">231</text>
+    <rect x="32" y="359" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="80" y="395">252</text>
+    <rect x="32" y="469" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="80" y="505">312</text>
+    <rect x="192" y="124" width="96" height="52" fill="#E8EEF5" stroke="#1F4A7A" stroke-width="3"/><text x="240" y="160">222</text>
+    <rect x="192" y="244" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="240" y="280">331</text>
+    <rect x="192" y="359" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="240" y="395">351</text>
+    <rect x="352" y="124" width="96" height="52" fill="#E8EEF5" stroke="#1F4A7A" stroke-width="3"/><text x="400" y="160">345</text>
+    <rect x="352" y="244" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="400" y="280">434</text>
+    <rect x="352" y="359" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="400" y="395">437</text>
+    <rect x="352" y="469" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="400" y="505">452</text>
+    <rect x="512" y="124" width="96" height="52" fill="#E8EEF5" stroke="#1F4A7A" stroke-width="3"/><text x="560" y="160">346</text>
+    <rect x="512" y="244" width="96" height="52" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="3"/><text x="560" y="280">448</text>
+    <rect x="672" y="124" width="96" height="52" fill="#E8EEF5" stroke="#1F4A7A" stroke-width="3"/><text x="720" y="160">472</text>
+  </g>
+
+  <text x="400" y="574" font-size="28" fill="#16181D" text-anchor="middle">Longest chain: <tspan font-weight="700" fill="#1F4A7A">5 courses</tspan>, so 5 semesters minimum</text>
+</svg>
